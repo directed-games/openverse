@@ -1,0 +1,66 @@
+{
+  "name": "@directed-games/openverse",
+  "version": "2.0.0",
+  "type": "module",
+  "description": "Openverse — Post-Quantum (NIST FIPS 204 ML-DSA / FIPS 205 SLH-DSA, zero elliptic curves) opt-in P2P game account, achievement, and double-spend-proof asset federation package",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/directed-games/openverse.git"
+  },
+  "license": "MIT",
+  "main": "./src/index.mjs",
+  "types": "./types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "import": "./src/index.mjs"
+    },
+    "./crypto": {
+      "types": "./types/index.d.ts",
+      "import": "./src/crypto.mjs"
+    },
+    "./node": {
+      "types": "./types/index.d.ts",
+      "import": "./src/server.mjs"
+    },
+    "./client": {
+      "types": "./types/index.d.ts",
+      "import": "./src/playerClient.mjs"
+    },
+    "./adapter": {
+      "types": "./types/index.d.ts",
+      "import": "./src/gameAdapter.mjs"
+    }
+  },
+  "bin": {
+    "openverse-node": "./src/cli.mjs"
+  },
+  "files": [
+    "src/",
+    "types/",
+    "config/",
+    "docs/",
+    "README.md",
+    "AGENT_INTEGRATION_GUIDE.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "start": "node src/cli.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "keywords": [
+    "openverse",
+    "post-quantum",
+    "pqc",
+    "ml-dsa",
+    "slh-dsa",
+    "multiplayer",
+    "game-federation",
+    "p2p",
+    "did",
+    "decentralized-identity"
+  ]
+}

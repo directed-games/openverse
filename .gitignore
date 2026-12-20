@@ -1,0 +1,6 @@
+data/
+staging-nodes/
+*.key.json
+*.wal.jsonl
+*.log
+.env
