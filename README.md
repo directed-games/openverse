@@ -27,6 +27,33 @@ Each participating game server runs a lightweight opt-in sidecar node (`openvers
 
 ---
 
+## What You Can Move Between Games
+
+Openverse separates **what travels with the player everywhere** (replicated across trusted games) from **single-copy unique assets** (cryptographically locked on export and claimed once on import so they can never be duplicated):
+
+| Category | Ledger Primitive | Examples of What Moves | How the Target Game Uses It |
+| --- | --- | --- | --- |
+| **Player Identity & Profile** | `PROFILE_UPDATE` | Display handle, non-PII bio, clan/faction tag, preferred avatar or `charbaby` rig reference hash | Instant zero-password login with the same identity and look across every participating game |
+| **Achievements, Titles & Reputation** | `ACHIEVEMENT_ATTEST` | *"Boss Slayer"*, *"Season 1 Champion"*, *"Speedrun Sub-10"*, *"Alpha Founder"*, veteran ranks, story-milestone flags | Unlock honor badges, NPC dialogue callouts, secret areas, or sequel carryover perks without any central platform |
+| **Unique Relics & Legendary Gear** | `ASSET_MINT` → `ASSET_LOCK_EXPORT` → `ASSET_CLAIM_IMPORT` (`assetClass: "relic_token"`, `"unique_gear"`) | One-of-a-kind earned weapons, artifacts, amulets, ship cores, or heirlooms with full origin & transfer provenance | Mapped into the target game's own art style and balance (or displayed as a trophy) with cryptographic proof only one copy exists |
+| **Characters, Companions & Mounts** | `ASSET_*` (`assetClass: "character_rig"`, `"companion"`, `"vehicle"`) | Named pets, ships, mechs, or rigged characters (`charbaby` / GLB hash + earned history/traits) | Export a companion or ship from Game A into Game B—cannot be simultaneously active in both worlds |
+| **Cosmetics, Badges & Trophies** | `ASSET_*` (`assetClass: "cosmetic_badge"`, `"trophy"`) | Limited-edition event cloaks, guild banners, tournament cups, seasonal emotes | Carry earned event cosmetics across a studio's catalog or partner indie lobbies |
+| **Event Passes & Founder Keys** | `ASSET_*` (`assetClass: "event_pass"`, `"founder_key"`) | Tournament tickets, closed-beta passes, secret-realm keys | Unlock gated arenas, community playtests, or partner crossovers with zero email lists |
+| **Crafting Blueprints & Lore Shards** | `ASSET_*` (`assetClass: "blueprint"`, `"lore_shard"`) | Rare crafting schematics, map halves, cross-game ARG puzzle pieces | Discover a blueprint in Game A and bring it to Game B to forge a cross-world item or unlock shared lore |
+| **Scoped Studio / Guild Vouchers** | `ASSET_*` (`assetClass: "guild_voucher"`, `"tournament_chip"`) | Opt-in seasonal vouchers or tournament chips shared across a trusted trilogy or collective | Strictly allowlisted per partner `serverId` and `assetClass` so outside servers can never inflate your economy |
+
+---
+
+## Real-World Use Cases
+
+1. **Sequels & Trilogies Without a Central Auth Server:** Carry a player's veteran titles, major story-choice attestations, and signature heirloom weapon from Episode 1 into Episode 2 & 3—like classic RPG save imports, but verifiable in multiplayer and resilient even if older servers retire.
+2. **Indie Studio Collectives & Shared Universes:** Three independent studios building an open-world RPG, a co-op survival game, and a retro arcade shooter opt into each other's `trustPolicy`. Beating a boss in the arcade shooter unlocks a verified title and cosmetic cloak in the RPG—each studio keeps 100% control over its own art and gameplay balance.
+3. **Cross-Game Tournaments & Live Events:** Run a weekend boss-rush or speedrun event across multiple participating games. Winners receive a cryptographically signed championship trophy (`trophy` asset class) that can be carried into any partner lobby that honors the tournament node.
+4. **Zero-Signup-Wall Browser & Indie Games:** Players click Play on a new WebGPU game and authenticate via a 60-second PQC challenge using their existing self-owned identity—no 40th password, no platform lock-in, and zero gas fees or crypto wallets.
+5. **Cross-Game ARGs & Multi-World Crafting:** Hide half of an ancient schematic (`blueprint` / `lore_shard`) in a dungeon crawler and let players move it into a city-builder or crafting sandbox to unlock a shared secret.
+
+---
+
 ## Quick Start
 
 ```bash
@@ -46,4 +73,5 @@ OGFL_GAME_ID=game_b OGFL_PORT=7411 OGFL_DATA_DIR=./data/game-b OGFL_PEERS=http:/
 
 - **Agent & Developer Plug-In Guide:** [AGENT_INTEGRATION_GUIDE.md](AGENT_INTEGRATION_GUIDE.md)
 - **Protocol & Cryptographic Specification:** [docs/OPENVERSE_SPEC.md](docs/OPENVERSE_SPEC.md)
+- **Directed AX Guidelines:** [AX.md](AX.md)
 - **TypeScript Definitions:** [types/index.d.ts](types/index.d.ts)
